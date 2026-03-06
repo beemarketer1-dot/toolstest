@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DesignType Calculator</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Boxicons (Icons) -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration and Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            DEFAULT: '#0f0f13', // bg
+                            card: '#16161d',    // primary
+                            ring: '#262633',
+                        },
+                        brand: {
+                            DEFAULT: '#7b3fe4', // secondary
+                            accent: '#a855f7',  // accent
+                            neon: '#c084fc'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Open Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- iro.js Color Picker -->
+    <script src="https://cdn.jsdelivr.net/npm/@jaames/iro@5"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body
+    class="bg-dark text-white font-body min-h-screen antialiased overflow-x-hidden selection:bg-brand selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glassmorphism border-b border-dark-ring/50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <i class='bx bxs-color text-brand-accent text-2xl'></i>
+                    <span class="font-heading font-bold text-xl tracking-wide">DesignType</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#calculator"
+                        class="text-gray-300 hover:text-white transition-colors text-sm font-semibold">Calculator</a>
+                    <a href="#line-height"
+                        class="text-gray-300 hover:text-white transition-colors text-sm font-semibold">Line Height</a>
+                    <a href="#grid-system"
+                        class="text-gray-300 hover:text-white transition-colors text-sm font-semibold">Grid System</a>
+                    <a href="#color-palette"
+                        class="text-gray-300 hover:text-white transition-colors text-sm font-semibold">Color Palette</a>
+                </div>
+                <div class="hidden md:flex items-center gap-4">
+                    <button
+                        class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all">Support
+                        Us</button>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuBtn" class="text-gray-300 hover:text-white p-2">
+                        <i class='bx bx-menu text-3xl'></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Dropdown -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-white/5 space-y-3">
+                <a href="#calculator"
+                    class="block text-gray-300 hover:text-brand-accent transition-colors font-semibold p-2 rounded-md hover:bg-white/5">Calculator</a>
+                <a href="#line-height"
+                    class="block text-gray-300 hover:text-brand-accent transition-colors font-semibold p-2 rounded-md hover:bg-white/5">Line
+                    Height</a>
+                <a href="#grid-system"
+                    class="block text-gray-300 hover:text-brand-accent transition-colors font-semibold p-2 rounded-md hover:bg-white/5">Grid
+                    System</a>
+                <a href="#color-palette"
+                    class="block text-gray-300 hover:text-brand-accent transition-colors font-semibold p-2 rounded-md hover:bg-white/5">Color
+                    Palette</a>
+                <button
+                    class="w-full text-left font-semibold text-white bg-brand hover:bg-brand-accent p-2 rounded-md transition-colors mt-2">Support
+                    Us</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="main-container pt-28 pb-16 relative w-full px-4 sm:px-6 lg:px-8">
+        <!-- Background Gradients (Wrapped safely) -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+            <div
+                class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand/20 blur-[120px] rounded-full">
+            </div>
+            <div
+                class="absolute top-40 -right-20 md:right-10 w-[400px] h-[400px] bg-brand-accent/20 blur-[120px] rounded-full">
+            </div>
+        </div>
+
+        <header class="text-center max-w-4xl mx-auto mb-16 px-4">
+            <h1 class="text-4xl md:text-6xl font-heading font-extrabold mb-6 leading-tight fade-in-up">
+                Perfect Typography for <br /> <span
+                    class="bg-clip-text text-transparent bg-gradient-to-r from-brand-accent to-brand-neon">Every
+                    Design</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto fade-in-up" style="animation-delay: 0.1s">
+                Automatically calculate professional font sizes for posters, social media graphics, and print design
+                based on your artboard size.
+            </p>
+            <div class="fade-in-up" style="animation-delay: 0.2s">
+                <a href="#calculator"
+                    class="inline-flex items-center justify-center gap-2 bg-brand text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-accent hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-all duration-300 transform hover:-translate-y-1">
+                    Start Calculating <i class='bx bx-right-arrow-alt text-2xl'></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- Calculator Layout -->
+        <div id="calculator" class="calc-wrapper mx-auto fade-in-up" style="animation-delay: 0.3s">
+
+            <!-- Left Column: Inputs -->
+            <div class="lg:col-span-4 params-panel relative group">
+
+                <h2 class="text-2xl font-heading font-bold mb-6 flex items-center gap-2">
+                    <i class='bx bx-slider-alt text-brand-accent'></i> Parameters
+                </h2>
+
+                <form id="calcForm" class="space-y-6 sm:space-y-5 relative z-10">
+
+                    <!-- Presets -->
+                    <div class="input-group">
+                        <label class="input-label" for="preset">Design Preset</label>
+                        <div class="custom-dropdown-container">
+                            <select id="preset" class="hidden">
+                                <option value="custom">Custom</option>
+                                <option value="poster">Poster</option>
+                                <option value="instagram_post">Instagram Post</option>
+                                <option value="youtube_thumb">YouTube Thumbnail</option>
+                                <option value="banner">Banner</option>
+                                <option value="business_card">Business Card</option>
+                                <option value="slide">Presentation Slide</option>
+                            </select>
+                            <div class="custom-select" id="presetSelect" tabindex="0">
+                                <span class="selected-value">Custom</span>
+                                <i class='bx bx-chevron-down text-gray-400'></i>
+                            </div>
+                            <div class="custom-dropdown-menu" id="presetMenu">
+                                <div class="custom-option selected" data-value="custom">Custom</div>
+                                <div class="custom-option" data-value="poster">Poster</div>
+                                <div class="custom-option" data-value="instagram_post">Instagram Post</div>
+                                <div class="custom-option" data-value="youtube_thumb">YouTube Thumbnail</div>
+                                <div class="custom-option" data-value="banner">Banner</div>
+                                <div class="custom-option" data-value="business_card">Business Card</div>
+                                <div class="custom-option" data-value="slide">Presentation Slide</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label class="input-label" for="width">Width</label>
+                            <input type="number" id="width" value="1080" class="custom-input" placeholder="1080">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" for="height">Height</label>
+                            <input type="number" id="height" value="1350" class="custom-input" placeholder="1350">
+                        </div>
+                    </div>
+
+                    <!-- Units & Optional Base Font -->
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label class="input-label" for="unit">Unit</label>
+                            <div class="custom-dropdown-container">
+                                <select id="unit" class="hidden">
+                                    <option value="px">Pixels (px)</option>
+                                    <option value="cm">Centimeters (cm)</option>
+                                    <option value="mm">Millimeters (mm)</option>
+                                    <option value="in">Inches (in)</option>
+                                </select>
+                                <div class="custom-select" id="unitSelect" tabindex="0">
+                                    <span class="selected-value">Pixels (px)</span>
+                                    <i class='bx bx-chevron-down text-gray-400'></i>
+                                </div>
+                                <div class="custom-dropdown-menu" id="unitMenu">
+                                    <div class="custom-option selected" data-value="px">Pixels (px)</div>
+                                    <div class="custom-option" data-value="cm">Centimeters (cm)</div>
+                                    <div class="custom-option" data-value="mm">Millimeters (mm)</div>
+                                    <div class="custom-option" data-value="in">Inches (in)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" for="baseSize">Base Size
+                                (Opt)</label>
+                            <input type="number" id="baseSize" class="custom-input" placeholder="e.g. 16">
+                        </div>
+                    </div>
+
+                    <!-- Generate Btn -->
+                    <button type="submit"
+                        class="w-full bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-bold py-4 rounded-xl mt-6 transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] flex items-center justify-center gap-2 interactive-btn group">
+                        <span>Generate Scale</span>
+                        <i class='bx bx-check-double text-xl group-hover:scale-110 transition-transform'></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Column: Results & Preview -->
+            <div class="lg:col-span-8 flex flex-col gap-6">
+                <!-- Results Output Table -->
+                <div class="rounded-xl border border-white/5 overflow-hidden">
+                    <div
+                        class="p-6 border-b border-white/5 flex justify-between items-center sm:flex-row flex-col gap-4 bg-[#15151b]">
+                        <h3 class="font-heading font-bold text-xl">Calculated Sizes</h3>
+                        <div class="flex gap-2">
+                            <button id="exportCSS"
+                                class="px-3 py-1.5 bg-dark-ring hover:bg-gray-700 rounded text-sm font-semibold transition-colors flex items-center gap-1 text-gray-300">
+                                <i class='bx bxl-css3'></i> CSS
+                            </button>
+                            <button id="exportTailwind"
+                                class="px-3 py-1.5 bg-dark-ring hover:bg-gray-700 rounded text-sm font-semibold transition-colors flex items-center gap-1 text-gray-300">
+                                <i class='bx bxl-tailwind-css'></i> Tailwind
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <div
+                            class="hidden sm:grid grid-cols-4 gap-4 px-6 py-4 text-gray-400 text-xs font-bold uppercase tracking-widest border-b border-white/5">
+                            <div>Element</div>
+                            <div>Size</div>
+                            <div>Ratio to Artboard</div>
+                            <div class="text-right">Action</div>
+                        </div>
+                        <div id="resultsTable" class="flex flex-col text-gray-200">
+                            <!-- Results generated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Line Height Section -->
+    <section id="line-height" class="py-16 bg-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-heading font-bold mb-4 flex justify-center items-center gap-2">
+                    <i class='bx bx-move-vertical text-brand-accent'></i> Line Height Calculator
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Calculate the perfect line height for maximum readability
+                    based on text type and font size.</p>
+            </div>
+
+            <div class="calc-wrapper mx-auto">
+                <!-- Left: Inputs -->
+                <div class="lg:col-span-4 params-panel relative group">
+                    <h3 class="text-xl font-heading font-bold mb-6">Settings</h3>
+                    <form id="lhForm" class="space-y-6 sm:space-y-5 h-full flex flex-col justify-between">
+                        <div class="flex-1 space-y-6 sm:space-y-5">
+                            <div class="input-group">
+                                <label class="input-label" for="lhFontSize">Font Size (px)</label>
+                                <input type="number" id="lhFontSize" value="16" class="custom-input"
+                                    placeholder="e.g. 16">
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label" for="lhType">Text Context</label>
+                                <div class="custom-dropdown-container">
+                                    <select id="lhType" class="hidden">
+                                        <option value="paragraph">Paragraph / Body Text</option>
+                                        <option value="heading">Heading / Display</option>
+                                        <option value="caption">Caption / Small Text</option>
+                                    </select>
+                                    <div class="custom-select" id="lhTypeSelect" tabindex="0">
+                                        <span class="selected-value">Paragraph / Body Text</span>
+                                        <i class='bx bx-chevron-down text-gray-400'></i>
+                                    </div>
+                                    <div class="custom-dropdown-menu" id="lhTypeMenu">
+                                        <div class="custom-option selected" data-value="paragraph">Paragraph / Body Text
+                                        </div>
+                                        <div class="custom-option" data-value="heading">Heading / Display</div>
+                                        <div class="custom-option" data-value="caption">Caption / Small Text</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-bold py-4 rounded-xl mt-auto transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] flex items-center justify-center gap-2">
+                            <span>Calculate</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Output & Preview -->
+                <div class="lg:col-span-8 flex flex-col gap-6">
+                    <div class="rounded-xl border border-white/5 overflow-hidden flex flex-col h-full">
+                        <div
+                            class="p-6 border-b border-white/5 flex justify-between items-center sm:flex-row flex-col gap-4 bg-[#15151b]">
+                            <h3 class="font-heading font-bold text-xl">Optimal Line Height</h3>
+                        </div>
+                        <div
+                            class="p-6 md:p-10 flex flex-col items-center justify-center bg-[#1c1c24] text-center min-h-[200px] flex-1">
+                            <div class="text-gray-400 text-sm font-bold uppercase tracking-widest mb-2" id="lhLabel">
+                                Recommended (1.5x)</div>
+                            <div class="text-5xl font-bold text-brand-accent mb-4" id="lhResult">24px</div>
+                            <div class="text-gray-500 text-sm" id="lhCssText">line-height: 1.5; /* or 24px */</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid System Section -->
+    <section id="grid-system" class="py-16 bg-dark-ring/30 border-t border-white/5 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-heading font-bold mb-4 flex justify-center items-center gap-2">
+                    <i class='bx bx-grid-alt text-brand-accent'></i> Grid System Generator
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Calculate column widths and gutters for perfectly
+                    mathematical layout grids.</p>
+            </div>
+
+            <div class="calc-wrapper mx-auto">
+                <!-- Left: Inputs -->
+                <div class="lg:col-span-4 params-panel relative group">
+                    <h3 class="text-xl font-heading font-bold mb-6">Settings</h3>
+                    <form id="gridForm" class="space-y-6 sm:space-y-5 h-full flex flex-col justify-between">
+                        <div class="flex-1 space-y-6 sm:space-y-5">
+
+                            <div class="input-group">
+                                <label class="input-label" for="gridWidth">Artboard Width (px)</label>
+                                <input type="number" id="gridWidth" value="1920" class="custom-input"
+                                    placeholder="1920">
+                            </div>
+
+                            <div class="input-grid">
+                                <div class="input-group">
+                                    <label class="input-label" for="gridCols">Columns</label>
+                                    <input type="number" id="gridCols" value="12" class="custom-input" placeholder="12">
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label" for="gridGutter">Gutter (px)</label>
+                                    <input type="number" id="gridGutter" value="24" class="custom-input"
+                                        placeholder="24">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label" for="gridMargin">Side Margins (px)</label>
+                                <input type="number" id="gridMargin" value="120" class="custom-input" placeholder="120">
+                            </div>
+
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-bold py-4 rounded-xl mt-auto transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] flex items-center justify-center gap-2">
+                            <span>Generate Grid</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Output & Preview -->
+                <div class="lg:col-span-8 flex flex-col gap-6">
+                    <div class="rounded-xl border border-white/5 overflow-hidden flex flex-col h-full">
+                        <div class="p-6 border-b border-white/5 flex justify-between items-center bg-[#15151b]">
+                            <h3 class="font-heading font-bold text-xl">Calculated Structure</h3>
+                            <button onclick="copyToClipboard(document.getElementById('gridResult').innerText)"
+                                class="px-3 py-1.5 bg-dark-ring hover:bg-gray-700 rounded text-sm font-semibold transition-colors flex items-center gap-1 text-gray-300">
+                                <i class='bx bx-copy'></i> Copy Specs
+                            </button>
+                        </div>
+                        <div
+                            class="p-6 md:p-10 flex flex-col items-center justify-center bg-[#1c1c24] text-center min-h-[200px] flex-1">
+                            <div id="gridResult">
+                                <div class="text-5xl font-bold text-brand-accent mb-2" id="gridColWidth">120px</div>
+                                <div class="text-gray-400 text-sm font-bold uppercase tracking-widest mb-6">Column Width
+                                </div>
+
+                                <div class="flex gap-8 justify-center mt-4 border-t border-white/10 pt-6">
+                                    <div>
+                                        <div class="text-xl font-bold text-white mb-1">12</div>
+                                        <div class="text-xs text-gray-500 uppercase tracking-widest">Columns</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xl font-bold text-white mb-1">24px</div>
+                                        <div class="text-xs text-gray-500 uppercase tracking-widest">Gutter</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xl font-bold text-white mb-1" id="gridContainerWidth">1680px
+                                        </div>
+                                        <div class="text-xs text-gray-500 uppercase tracking-widest">Content Width</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Palette Section -->
+    <section id="color-palette" class="py-16 bg-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-heading font-bold mb-4 flex justify-center items-center gap-2">
+                    <i class='bx bx-palette text-brand-accent'></i> Advanced Color Palette
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Generate comprehensive mathematical color schemes (Analogous,
+                    Complementary, Triadic) from a single base color.</p>
+            </div>
+
+            <div class="calc-wrapper mx-auto">
+                <!-- Left: Inputs -->
+                <div class="lg:col-span-4 params-panel relative group">
+                    <h3 class="text-xl font-heading font-bold mb-6">Settings</h3>
+                    <form id="colorForm" class="space-y-6 sm:space-y-5 h-full flex flex-col justify-between py-2">
+                        <div class="flex-1 space-y-6 sm:space-y-5">
+
+                            <div class="mb-4">
+                                <div id="colorPickerUI" class="flex justify-center mx-auto"></div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label" for="customColorField">Custom Color</label>
+                                <input type="text" id="customColorField"
+                                    class="w-full bg-[#1c1c24] border border-transparent focus:border-brand-accent rounded-lg px-4 py-3 text-white font-mono placeholder-gray-500 outline-none transition-all text-sm"
+                                    placeholder="Try 'crimson', 'rgb(255,0,0)', or '#FF5500'">
+                            </div>
+
+                            <div class="input-group relative">
+                                <label class="input-label" for="baseColor">Base HEX Color</label>
+                                <div
+                                    class="relative flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#1c1c24] border border-transparent focus-within:border-brand-accent focus-within:shadow-[0_0_0_1px_#a855f7] transition-all">
+                                    <div class="relative w-8 h-8 shrink-0">
+                                        <input type="color" id="nativeColorPicker" value="#8b5cf6"
+                                            class="absolute inset-0 w-full h-full cursor-pointer opacity-0 z-10">
+                                        <div id="colorPreview"
+                                            class="absolute inset-0 w-full h-full rounded-md bg-[#8b5cf6] pointer-events-none">
+                                        </div>
+                                    </div>
+                                    <input type="text" id="baseColor" value="#8b5cf6"
+                                        class="flex-1 bg-transparent border-none outline-none text-white font-mono font-bold tracking-wider text-sm p-0 m-0 focus:ring-0 uppercase placeholder-gray-500"
+                                        placeholder="#8B5CF6" maxlength="7">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Primary Text Colors</label>
+                                <div class="grid grid-cols-3 gap-1 sm:gap-2">
+                                    <div class="flex flex-col items-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-[#1c1c24] border border-transparent text-center cursor-pointer hover:border-white/10 transition-colors group"
+                                        id="ptContainer1"
+                                        onclick="copyToClipboard(document.getElementById('ptHex1').textContent)">
+                                        <div id="ptColor1"
+                                            class="w-full h-12 rounded-lg shrink-0 bg-[#8b5cf6] flex items-center justify-center transition-colors">
+                                            <span id="ptIcon1" class="text-white text-sm font-bold">Aa</span>
+                                        </div>
+                                        <div class="flex flex-col items-center w-full">
+                                            <div id="ptHex1"
+                                                class="text-white font-mono font-bold tracking-wider text-xs leading-tight">
+                                                #FFFFFF</div>
+                                            <div id="ptLabel1"
+                                                class="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 leading-tight">
+                                                MAX CONTRAST</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-[#1c1c24] border border-transparent text-center cursor-pointer hover:border-white/10 transition-colors group"
+                                        id="ptContainer2"
+                                        onclick="copyToClipboard(document.getElementById('ptHex2').textContent)">
+                                        <div id="ptColor2"
+                                            class="w-full h-12 rounded-lg shrink-0 bg-[#8b5cf6] flex items-center justify-center transition-colors">
+                                            <span id="ptIcon2" class="text-white text-sm font-bold">Aa</span>
+                                        </div>
+                                        <div class="flex flex-col items-center w-full">
+                                            <div id="ptHex2"
+                                                class="text-white font-mono font-bold tracking-wider text-xs leading-tight">
+                                                #F3E8FF</div>
+                                            <div id="ptLabel2"
+                                                class="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 leading-tight">
+                                                MONOCHROMATIC</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-[#1c1c24] border border-transparent text-center cursor-pointer hover:border-white/10 transition-colors group"
+                                        id="ptContainer3"
+                                        onclick="copyToClipboard(document.getElementById('ptHex3').textContent)">
+                                        <div id="ptColor3"
+                                            class="w-full h-12 rounded-lg shrink-0 bg-[#8b5cf6] flex items-center justify-center transition-colors">
+                                            <span id="ptIcon3" class="text-white text-sm font-bold">Aa</span>
+                                        </div>
+                                        <div class="flex flex-col items-center w-full">
+                                            <div id="ptHex3"
+                                                class="text-white font-mono font-bold tracking-wider text-xs leading-tight">
+                                                #2E1065</div>
+                                            <div id="ptLabel3"
+                                                class="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 leading-tight">
+                                                MUTED</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Secondary Text Colors</label>
+                                <div class="grid grid-cols-3 gap-1 sm:gap-2">
+                                    <div class="flex flex-col items-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-[#1c1c24] border border-transparent text-center cursor-pointer hover:border-white/10 transition-colors group"
+                                        id="stContainer1"
+                                        onclick="copyToClipboard(document.getElementById('stHex1').textContent)">
+                                        <div id="stColor1"
+                                            class="w-full h-12 rounded-lg shrink-0 bg-[#8b5cf6] flex items-center justify-center transition-colors">
+                                            <span id="stIcon1" class="text-white text-sm font-bold">Aa</span>
+                                        </div>
+                                        <div class="flex flex-col items-center w-full">
+                                            <div id="stHex1"
+                                                class="text-white font-mono font-bold tracking-wider text-xs leading-tight">
+                                                #FFFFFF</div>
+                                            <div id="stLabel1"
+                                                class="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 leading-tight">
+                                                ANALOGOUS 1</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-[#1c1c24] border border-transparent text-center cursor-pointer hover:border-white/10 transition-colors group"
+                                        id="stContainer2"
+                                        onclick="copyToClipboard(document.getElementById('stHex2').textContent)">
+                                        <div id="stColor2"
+                                            class="w-full h-12 rounded-lg shrink-0 bg-[#8b5cf6] flex items-center justify-center transition-colors">
+                                            <span id="stIcon2" class="text-white text-sm font-bold">Aa</span>
+                                        </div>
+                                        <div class="flex flex-col items-center w-full">
+                                            <div id="stHex2"
+                                                class="text-white font-mono font-bold tracking-wider text-xs leading-tight">
+                                                #F3E8FF</div>
+                                            <div id="stLabel2"
+                                                class="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 leading-tight">
+                                                ANALOGOUS 2</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-[#1c1c24] border border-transparent text-center cursor-pointer hover:border-white/10 transition-colors group"
+                                        id="stContainer3"
+                                        onclick="copyToClipboard(document.getElementById('stHex3').textContent)">
+                                        <div id="stColor3"
+                                            class="w-full h-12 rounded-lg shrink-0 bg-[#8b5cf6] flex items-center justify-center transition-colors">
+                                            <span id="stIcon3" class="text-white text-sm font-bold">Aa</span>
+                                        </div>
+                                        <div class="flex flex-col items-center w-full">
+                                            <div id="stHex3"
+                                                class="text-white font-mono font-bold tracking-wider text-xs leading-tight">
+                                                #2E1065</div>
+                                            <div id="stLabel3"
+                                                class="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 leading-tight">
+                                                TRIADIC</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Best Text Colors</label>
+                                <div class="grid grid-cols-3 gap-1 sm:gap-2">
+                                    <div class="flex flex-col items-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-[#1c1c24] border border-transparent text-center cursor-pointer hover:border-white/10 transition-colors group"
+                                        id="btContainer1"
+                                        onclick="copyToClipboard(document.getElementById('btHex1').textContent)">
+                                        <div id="btColor1"
+                                            class="w-full h-12 rounded-lg shrink-0 bg-[#8b5cf6] flex items-center justify-center transition-colors">
+                                            <span id="btIcon1" class="text-white text-sm font-bold">Aa</span>
+                                        </div>
+                                        <div class="flex flex-col items-center w-full">
+                                            <div id="btHex1"
+                                                class="text-white font-mono font-bold tracking-wider text-xs leading-tight">
+                                                #FFFFFF</div>
+                                            <div id="btLabel1"
+                                                class="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 leading-tight">
+                                                COMPLEMENTARY</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-[#1c1c24] border border-transparent text-center cursor-pointer hover:border-white/10 transition-colors group"
+                                        id="btContainer2"
+                                        onclick="copyToClipboard(document.getElementById('btHex2').textContent)">
+                                        <div id="btColor2"
+                                            class="w-full h-12 rounded-lg shrink-0 bg-[#8b5cf6] flex items-center justify-center transition-colors">
+                                            <span id="btIcon2" class="text-white text-sm font-bold">Aa</span>
+                                        </div>
+                                        <div class="flex flex-col items-center w-full">
+                                            <div id="btHex2"
+                                                class="text-white font-mono font-bold tracking-wider text-xs leading-tight">
+                                                #F3E8FF</div>
+                                            <div id="btLabel2"
+                                                class="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 leading-tight">
+                                                SPLIT COMP 1</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-1.5 sm:gap-2.5 p-2 sm:p-3 rounded-xl bg-[#1c1c24] border border-transparent text-center cursor-pointer hover:border-white/10 transition-colors group"
+                                        id="btContainer3"
+                                        onclick="copyToClipboard(document.getElementById('btHex3').textContent)">
+                                        <div id="btColor3"
+                                            class="w-full h-12 rounded-lg shrink-0 bg-[#8b5cf6] flex items-center justify-center transition-colors">
+                                            <span id="btIcon3" class="text-white text-sm font-bold">Aa</span>
+                                        </div>
+                                        <div class="flex flex-col items-center w-full">
+                                            <div id="btHex3"
+                                                class="text-white font-mono font-bold tracking-wider text-xs leading-tight">
+                                                #2E1065</div>
+                                            <div id="btLabel3"
+                                                class="text-[9px] text-gray-500 font-bold uppercase tracking-widest mt-1 leading-tight">
+                                                SPLIT COMP 2</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label" for="harmonyType">Harmony Type</label>
+                                <div class="custom-dropdown-container">
+                                    <select id="harmonyType" class="hidden">
+                                        <option value="all">All Harmonies (Overview)</option>
+                                        <option value="complementary">Complementary</option>
+                                        <option value="analogous">Analogous</option>
+                                        <option value="triadic">Triadic</option>
+                                        <option value="split">Split Complementary</option>
+                                        <option value="tetradic">Tetradic (Rectangle)</option>
+                                        <option value="monochromatic">Monochromatic</option>
+                                    </select>
+                                    <div class="custom-select" id="harmonyTypeSelect" tabindex="0">
+                                        <span class="selected-value">All Harmonies (Overview)</span>
+                                        <i class='bx bx-chevron-down text-gray-400'></i>
+                                    </div>
+                                    <div class="custom-dropdown-menu" id="harmonyTypeMenu">
+                                        <div class="custom-option selected" data-value="all">All Harmonies (Overview)
+                                        </div>
+                                        <div class="custom-option" data-value="complementary">Complementary</div>
+                                        <div class="custom-option" data-value="analogous">Analogous</div>
+                                        <div class="custom-option" data-value="triadic">Triadic</div>
+                                        <div class="custom-option" data-value="split">Split Complementary</div>
+                                        <div class="custom-option" data-value="tetradic">Tetradic (Rectangle)</div>
+                                        <div class="custom-option" data-value="monochromatic">Monochromatic</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-bold py-4 rounded-xl mt-auto transition-all hover:shadow-[0_0_20px_rgba(139,92,246,0.3)] flex items-center justify-center gap-2">
+                            <span>Generate Palette</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Output & Preview -->
+                <div class="lg:col-span-8 flex flex-col gap-6">
+                    <div class="rounded-xl border border-white/5 overflow-hidden flex flex-col h-full bg-[#15151b]">
+                        <div class="p-6 border-b border-white/5 flex justify-between items-center bg-[#15151b]">
+                            <h3 class="font-heading font-bold text-xl">Color Harmonies</h3>
+                            <button id="copyColorsBtn"
+                                class="px-3 py-1.5 bg-dark-ring hover:bg-gray-700 rounded text-sm font-semibold transition-colors flex items-center gap-1 text-gray-300">
+                                <i class='bx bx-copy'></i> Copy All
+                            </button>
+                        </div>
+                        <div class="p-6 flex-1 overflow-y-auto" id="paletteResults">
+                            <!-- JS Will Render Color Swatches Here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-[#0f0f13] border-t border-white/5 relative z-10 w-full">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <i class='bx bxs-color text-brand-accent text-xl'></i>
+                <span class="font-heading font-bold text-lg tracking-wide text-white">DesignType</span>
+            </div>
+            <p class="text-sm text-gray-500 font-medium text-center md:text-left">
+                &copy; <span id="currentYear">2026</span> DesignType. All rights reserved. Built for creatives.
+            </p>
+            <div class="flex items-center gap-4 text-gray-400">
+                <a href="#" class="hover:text-brand-neon transition-colors"><i class='bx bxl-twitter text-2xl'></i></a>
+                <a href="#" class="hover:text-brand-neon transition-colors"><i class='bx bxl-github text-2xl'></i></a>
+                <a href="#" class="hover:text-brand-neon transition-colors"><i class='bx bxl-dribbble text-2xl'></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Export Modal Backdrop -->
+    <div id="exportModal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-dark-card border border-dark-ring rounded-2xl w-[90%] max-w-2xl overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300"
+            id="modalContent">
+            <div class="flex justify-between items-center p-6 border-b border-dark-ring">
+                <h3 id="modalTitle" class="text-xl font-heading font-bold">Export Code</h3>
+                <button id="closeModal" class="text-gray-400 hover:text-white transition-colors">
+                    <i class='bx bx-x text-2xl'></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="relative">
+                    <pre id="modalCode"
+                        class="bg-dark p-4 rounded-lg text-sm text-brand-neon font-mono overflow-auto max-h-[400px] border border-dark-ring/50"></pre>
+                    <button id="copyExportBtn"
+                        class="absolute top-4 right-4 bg-white/10 hover:bg-white/20 p-2 rounded text-white transition-colors modal-copy-btn">
+                        <i class='bx bx-copy'></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast"
+        class="fixed bottom-6 right-6 bg-brand text-white px-6 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-[200] flex items-center gap-2 font-semibold">
+        <i class='bx bx-check-circle text-xl'></i> <span id="toastMsg">Copied!</span>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

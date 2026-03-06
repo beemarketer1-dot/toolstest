@@ -1,0 +1,282 @@
+/* base reset and font loading happens via Tailwind in index.html */
+
+:root {
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(22, 22, 29, 0.6);
+}
+
+body {
+    background-color: #0f0f13;
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(123, 63, 228, 0.05) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.05) 0%, transparent 25%);
+    background-attachment: fixed;
+}
+
+/* Glassmorphism Utilities */
+.glassmorphism {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-card {
+    background: linear-gradient(145deg, rgba(38, 38, 51, 0.4) 0%, rgba(22, 22, 29, 0.8) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f0f13;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #262633;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #7b3fe4;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+}
+
+/* Glow Effect for Interactive Elements */
+.interactive-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.interactive-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.interactive-btn:hover::before {
+    left: 100%;
+}
+
+/* Input Fields */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Results Table Rows Hover */
+#resultsTable>div {
+    transition: background-color 0.2s ease;
+}
+
+#resultsTable>div:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Main Layout Fixes - Mobile Overflow */
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.calc-wrapper {
+    width: 100%;
+    max-width: 1280px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+    .calc-wrapper {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+}
+
+.params-panel {
+    background-color: #15151b;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0.75rem;
+    width: 100%;
+    padding: 1.25rem;
+    margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+    .params-panel {
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .params-panel {
+        padding: 2rem;
+    }
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .input-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #9ca3af;
+    margin-bottom: 0.5rem;
+}
+
+.custom-input,
+.custom-select {
+    width: 100%;
+    background-color: #1c1c24;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    padding: 0.875rem 1rem;
+    color: #ffffff;
+    transition: all 0.2s;
+}
+
+.custom-select {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.custom-input:focus,
+.custom-select.active,
+.custom-select:focus {
+    outline: none;
+    border-color: #a855f7;
+    box-shadow: 0 0 0 1px #a855f7;
+}
+
+.custom-dropdown-container {
+    position: relative;
+    width: 100%;
+}
+
+.custom-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    width: 100%;
+    background-color: #1c1c24;
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    border-radius: 0.5rem;
+    overflow-y: auto;
+    max-height: 250px;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.custom-dropdown-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.custom-dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-dropdown-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-dropdown-menu::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 10px;
+}
+
+.custom-option {
+    padding: 0.75rem 1rem;
+    color: #d1d5db;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.custom-option:hover {
+    background-color: rgba(168, 85, 247, 0.15);
+    color: #ffffff;
+}
+
+.custom-option.selected {
+    background-color: #1363e8;
+    /* Default blue or should we use #2a1a4a maybe? Wait, user screenshot shows blue. I'll use exactly that blue from the user's screenshot. */
+    background-color: #1a73e8;
+    color: #ffffff;
+}
+
+/* Toast Animation */
+.toast-show {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+}
+
+/* Modal Open */
+.modal-show {
+    display: flex !important;
+    opacity: 1 !important;
+}
+
+.modal-content-open {
+    transform: scale(1) !important;
+}
